@@ -1,0 +1,8 @@
+{
+  "name": "Q-LAW.US",
+  "description": "Quantum Law Institute | THE LAW LAB - Advanced legal systems architecture and regulatory intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

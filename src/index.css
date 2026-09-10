@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-institutional-navy: #0A1F3C;
+  --color-institutional-teal: #00C2A8;
+  --color-institutional-metallic: #C8CCD3;
+  --color-institutional-dark: #050A14;
+  --color-institutional-slate: #03070C;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-secondary: "IBM Plex Sans", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+}
+
+:root {
+  background-color: var(--color-institutional-dark);
+  color: var(--color-institutional-metallic);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-institutional-navy/50 backdrop-blur-md border border-institutional-teal/20;
+  }
+}
+
+.scanner-bg {
+  background-image: linear-gradient(var(--color-institutional-navy) 1px, transparent 1px), linear-gradient(90deg, var(--color-institutional-navy) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Scanner Animation Base */
+.scan-line {
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--color-institutional-teal), transparent);
+  box-shadow: 0 0 15px var(--color-institutional-teal);
+}
