@@ -19,22 +19,53 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
       <div className="relative flex flex-col items-center">
          {/* Logo / Brand Mark */}
          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="w-16 h-16 border border-institutional-metallic/20 flex items-center justify-center mb-8 bg-[#03070C]"
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: 1,
+              borderColor: [
+                "rgba(0, 194, 168, 0.2)",
+                "rgba(0, 194, 168, 0.55)",
+                "rgba(0, 194, 168, 0.2)"
+              ],
+              boxShadow: [
+                "0 0 10px rgba(0, 194, 168, 0.08)",
+                "0 0 24px rgba(0, 194, 168, 0.28)",
+                "0 0 10px rgba(0, 194, 168, 0.08)"
+              ]
+            }}
+            transition={{
+              opacity: { duration: 0.6, ease: "linear" },
+              borderColor: { duration: 2.4, repeat: Infinity, ease: "linear" },
+              boxShadow: { duration: 2.4, repeat: Infinity, ease: "linear" }
+            }}
+            className="relative w-16 h-16 border border-institutional-teal/20 flex items-center justify-center mb-8 bg-[#03070C]"
           >
+            {/* Soft Ambient Teal Halo */}
+            <motion.div
+              aria-hidden="true"
+              className="absolute inset-2 rounded-full bg-institutional-teal/30 blur-md pointer-events-none"
+              animate={{
+                opacity: [0.2, 0.75, 0.2]
+              }}
+              transition={{
+                duration: 2.4,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            />
+
+            {/* Central Diamond Brand Mark */}
             <motion.div 
-              className="w-6 h-6 bg-institutional-teal rotate-45"
+              className="relative z-10 w-6 h-6 bg-institutional-teal rotate-45"
               animate={{
                 boxShadow: [
-                  "0 0 5px rgba(0, 194, 168, 0.3)",
-                  "0 0 20px rgba(0, 194, 168, 0.8)",
-                  "0 0 5px rgba(0, 194, 168, 0.3)"
+                  "0 0 8px rgba(0, 194, 168, 0.35)",
+                  "0 0 22px rgba(0, 194, 168, 0.85)",
+                  "0 0 8px rgba(0, 194, 168, 0.35)"
                 ]
               }}
               transition={{
-                duration: 2,
+                duration: 2.4,
                 repeat: Infinity,
                 ease: "linear"
               }}

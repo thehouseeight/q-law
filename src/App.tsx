@@ -141,7 +141,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AnimatePresence>
-        {initialLoad && <LoadingScreen key="loading" onComplete={() => setInitialLoad(false)} />}
+        {initialLoad && <LoadingScreen onComplete={() => setInitialLoad(false)} />}
       </AnimatePresence>
       <Layout>
         <Routes>
