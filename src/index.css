@@ -1,51 +1,212 @@
 @import "tailwindcss";
 
 @theme {
-  --color-institutional-navy: #0A1F3C;
-  --color-institutional-teal: #00C2A8;
-  --color-institutional-metallic: #C8CCD3;
-  --color-institutional-dark: #050A14;
-  --color-institutional-slate: #03070C;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-secondary: "IBM Plex Sans", ui-monospace, SFMono-Regular, monospace;
-  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --color-void: #05070b;
+  --color-matte: #0a0d13;
+  --color-navy: #0b1730;
+  --color-navy-2: #10203f;
+  --color-line: #1c2a44;
+  --color-ink: #e7ecf3;
+  --color-mute: #8a97ad;
+  --color-teal: #2de1c2;
+  --color-signal: #f2b84b;
 }
 
-:root {
-  background-color: var(--color-institutional-dark);
-  color: var(--color-institutional-metallic);
+html {
+  background: var(--color-void);
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--color-void);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .glass-panel {
-    @apply bg-institutional-navy/50 backdrop-blur-md border border-institutional-teal/20;
+::selection {
+  background: var(--color-teal);
+  color: var(--color-void);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+.grid-field {
+  background-image:
+    linear-gradient(90deg, #2de1c20f 1px, #0000 1px),
+    linear-gradient(#2de1c20f 1px, #0000 1px);
+  background-size: 48px 48px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.22em;
+  color: var(--color-teal);
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--color-teal);
+  padding: 0.875rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--color-void);
+  text-transform: uppercase;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.btn-primary:hover {
+  background-color: #fff;
+}
+
+.btn-primary:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--color-line);
+  padding: 0.875rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--color-ink);
+  text-transform: uppercase;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.2em;
+  color: var(--color-mute);
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  background-color: color-mix(in oklab, var(--color-void) 60%, transparent);
+  padding: 0.75rem 1rem;
+  color: var(--color-ink);
+  transition: border-color 0.15s;
+}
+
+.form-input::placeholder {
+  color: color-mix(in oklab, var(--color-mute) 50%, transparent);
+}
+
+.form-input:focus {
+  border-color: var(--color-teal);
+  outline: none;
+}
+
+.prose-lab p {
+  margin-bottom: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: color-mix(in oklab, var(--color-ink) 85%, transparent);
+}
+
+.prose-lab strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.prose-lab em {
+  color: var(--color-teal);
+  font-style: normal;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateY(-10%);
+  }
+  to {
+    transform: translateY(1100%);
   }
 }
 
-.scanner-bg {
-  background-image: linear-gradient(var(--color-institutional-navy) 1px, transparent 1px), linear-gradient(90deg, var(--color-institutional-navy) 1px, transparent 1px);
-  background-size: 40px 40px;
+@keyframes blink {
+  0%,
+  to {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.animate-spin-slow {
-  animation: spin-slow 20s linear infinite;
+@keyframes ticker {
+  0% {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(-50%);
+  }
 }
 
-/* Scanner Animation Base */
-.scan-line {
-  height: 2px;
-  background: linear-gradient(to right, transparent, var(--color-institutional-teal), transparent);
-  box-shadow: 0 0 15px var(--color-institutional-teal);
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.scan-beam {
+  animation: 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate sweep;
+}
+
+.scan-cell {
+  animation: 3.2s ease-in-out infinite blink;
+}
+
+.ticker-track {
+  animation: 40s linear infinite ticker;
+}
+
+.pulse-ring {
+  animation: 2.4s ease-out infinite pulse-ring;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-beam,
+  .scan-cell,
+  .ticker-track,
+  .pulse-ring {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }
