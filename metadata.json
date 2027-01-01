@@ -1,8 +1,6 @@
 {
   "name": "Q-LAW.US",
-  "description": "Quantum Law Institute | THE LAW LAB - Advanced legal systems architecture and regulatory intelligence.",
+  "description": "Quantum Law Institute | THE LAW LAB - Unified site for adaptive legal systems, Ninja AI Lawyers, and institutional inquiry.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": []
 }
